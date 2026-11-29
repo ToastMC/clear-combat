@@ -1,0 +1,22 @@
+Modrinth project settings
+-------------------------
+Name:        Clear Combat
+Slug:        clear-combat   (check it is free)
+Summary:     A client-side PvP HUD and utility mod: CPS, reach and combo, ping, armor and potion info, item counters, zoom, freelook, shulker preview and a fully customizable settings screen.
+Project type: Mod
+Environment: Client-side required, server-side unsupported
+Categories:  Utility
+License:     All Rights Reserved (or MIT, must match the LICENSE file in the jar)
+Icon:        icon.png (512x512)
+
+Version
+-------
+Version number: 1.0.0
+Release channel: Release (or Beta for a first test)
+Loader: Fabric
+Game version: 26.3
+Dependencies: Fabric API (required)
+File: clearcombat-1.0.0.jar  (NOT the -sources jar)
+
+Changelog:
+First release.

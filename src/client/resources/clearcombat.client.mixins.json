@@ -1,0 +1,31 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.clearcombat.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"AbstractContainerScreenAccessor",
+		"CameraMixin",
+		"DarkSpriteMixin",
+		"DarkTextMixin",
+		"DarkTextureMixin",
+		"FireMixin",
+		"FreeLookCameraMixin",
+		"FreeLookMixin",
+		"FogMixin",
+		"HandsMixin",
+		"HotbarAlphaMixin",
+		"HudOffhandMixin",
+		"ItemStackMixin",
+		"LightmapMixin",
+		"NoHurtTiltMixin",
+		"ParticleFilterMixin",
+		"PongMixin",
+		"TooltipLockMixin",
+		"TotemAnimMixin",
+		"MouseHandlerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
