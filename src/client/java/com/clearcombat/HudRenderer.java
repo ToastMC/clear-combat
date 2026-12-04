@@ -92,12 +92,6 @@ public final class HudRenderer {
 		float target = (cfg.fadeIdle && System.currentTimeMillis() - HudStats.lastActive > 4000L) ? 0.25f : 1f;
 		fade += (target - fade) * 0.08f;
 
-		if (System.currentTimeMillis() - FlightSpeed.changedAt < 1500L) {
-			String msg = "Flight speed " + String.format(Locale.ROOT, "%.2f", cfg.flightMult).replaceAll("0+$", "").replaceAll("\\.$", "") + "x";
-			int mw = mc.getWindow().getGuiScaledWidth(), mh = mc.getWindow().getGuiScaledHeight();
-			g.text(mc.font, msg, (mw - mc.font.width(msg)) / 2, mh - 66, 0xFFFFFFFF, true);
-		}
-
 		if (cfg.on("satoverlay")) drawSaturation(g, mc);
 
 		Layout lay = layout(mc, cfg);

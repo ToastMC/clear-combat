@@ -13,8 +13,7 @@ Clean, customizable panels, handy PvP info and a fully custom settings screen. E
 - Move every panel by dragging, pick accent style, colors, opacity, spacing and corner
 
 **Utilities**
-- Zoom (hold `C`, scroll to adjust), freelook (hold `Left Alt`), fullbright (`H`), creative/survival switch (`G`, needs cheats)
-- Creative flight speed (Ctrl + scroll)
+- Zoom (hold `C`, scroll to adjust), freelook (hold `Left Alt`), fullbright (`H`)
 - Shulker box preview: hold Shift over a box, hover its slots for item info, hold Ctrl to lock the tooltip in place
 - Inventory mouse helpers: right-drag to spread items, left-drag to pick up or quick-move, wheel to move items between inventories
 - Dark menus, no fog, low fire, low shield, smaller totem, particle reduction, hotbar opacity
@@ -28,7 +27,6 @@ Clean, customizable panels, handy PvP info and a fully custom settings screen. E
 | `C` | Zoom |
 | Left Alt | Freelook |
 | `H` | Fullbright |
-| `G` | Switch creative / survival |
 | `F7` | Reload config |
 
 ## Install

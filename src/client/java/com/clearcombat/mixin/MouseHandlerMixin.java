@@ -1,6 +1,5 @@
 package com.clearcombat.mixin;
 
-import com.clearcombat.FlightSpeed;
 import com.clearcombat.HudStats;
 import com.clearcombat.Zoom;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -31,7 +30,7 @@ public class MouseHandlerMixin {
 	private void clearcombat$scrollZoom(long window, double xOffset, double yOffset, CallbackInfo ci) {
 		if (!com.clearcombat.ClearCombatClient.CONFIG.modEnabled) return;
 		if (Minecraft.getInstance().gui.screen() != null) return;
-		if (FlightSpeed.scroll(yOffset) || Zoom.scroll(yOffset)) { ci.cancel(); return; }
+		if (Zoom.scroll(yOffset)) { ci.cancel(); return; }
 		if (com.clearcombat.ClearCombatClient.CONFIG.noScroll) ci.cancel(); // no hotbar scrolling
 	}
 }

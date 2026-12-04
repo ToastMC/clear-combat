@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallbac
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.level.GameType;
 import net.minecraft.client.Minecraft;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -30,21 +29,13 @@ public class ClearCombatClient implements ClientModInitializer {
 	private static KeyMapping reloadKey;
 	private static KeyMapping settingsKey;
 	private static KeyMapping zoomKey;
-	private static KeyMapping gamemodeKey;
 	private static KeyMapping fullbrightKey;
 
 	public static KeyMapping fullbrightMapping() { return fullbrightKey; }
 	private static KeyMapping freelookKey;
 	public static KeyMapping freelookMapping() { return freelookKey; }
 	public static KeyMapping zoomMapping() { return zoomKey; }
-	public static KeyMapping gamemodeMapping() { return gamemodeKey; }
 
-	/** Sends /gamemode to flip between creative and survival. Only works where cheats / operator rights are on. */
-	public static void toggleGamemode(Minecraft mc) {
-		if (mc.player == null || mc.gameMode == null || mc.getConnection() == null) return;
-		boolean creative = mc.gameMode.getPlayerMode() == GameType.CREATIVE;
-		mc.getConnection().sendCommand("gamemode " + (creative ? "survival" : "creative"));
-	}
 
 	private static boolean keysChecked;
 
@@ -53,7 +44,7 @@ public class ClearCombatClient implements ClientModInitializer {
 	 * Those saved bindings are put back to the default key once; keys you chose yourself are left alone.
 	 */
 	private static void repairOldKeys(Minecraft mc) {
-		KeyMapping[] all = {toggleKey, reloadKey, settingsKey, zoomKey, freelookKey, gamemodeKey, fullbrightKey};
+		KeyMapping[] all = {toggleKey, reloadKey, settingsKey, zoomKey, freelookKey, fullbrightKey};
 		boolean changed = false;
 		for (KeyMapping m : all) {
 			if (m != null && m.saveString().matches("key\\.keyboard\\.\\d+")) {
@@ -83,9 +74,6 @@ public class ClearCombatClient implements ClientModInitializer {
 
 		freelookKey = KeyMappingHelper.registerKeyMapping(
 				new KeyMapping("key.clearcombat.freelook", com.mojang.blaze3d.platform.InputConstants.KEY_LALT, category));
-
-		gamemodeKey = KeyMappingHelper.registerKeyMapping(
-				new KeyMapping("key.clearcombat.gamemode", com.mojang.blaze3d.platform.InputConstants.KEY_G, category));
 
 		fullbrightKey = KeyMappingHelper.registerKeyMapping(
 				new KeyMapping("key.clearcombat.fullbright", com.mojang.blaze3d.platform.InputConstants.KEY_H, category));
@@ -137,10 +125,8 @@ public class ClearCombatClient implements ClientModInitializer {
 			if (!keysChecked) { keysChecked = true; repairOldKeys(mc); }
 			if (!CONFIG.modEnabled) {
 				// master switch off: only the settings key (and the reload key) still work, so the mod can be switched back on
-				FlightSpeed.tick(mc);
 				FreeLook.tick(mc, false);
 				Zoom.setHeld(false);
-				while (gamemodeKey.consumeClick()) { }
 				while (fullbrightKey.consumeClick()) { }
 				while (toggleKey.consumeClick()) { }
 				while (freelookKey.consumeClick()) { }
@@ -152,10 +138,8 @@ public class ClearCombatClient implements ClientModInitializer {
 				return;
 			}
 			HudStats.tick(mc);
-			FlightSpeed.tick(mc);
 			FreeLook.tick(mc, freelookKey.isDown());
 			Zoom.setHeld(zoomKey.isDown() && mc.gui.screen() == null && mc.player != null);
-			while (gamemodeKey.consumeClick()) toggleGamemode(mc);
 			while (fullbrightKey.consumeClick()) {
 				CONFIG.fullbright = !CONFIG.fullbright;
 				CONFIG.save();

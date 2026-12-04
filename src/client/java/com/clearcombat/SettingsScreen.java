@@ -206,13 +206,6 @@ public class SettingsScreen extends Screen {
 		hud.add(new ToggleRow("Scroll: invert direction", () -> c.mtInvertScroll, v -> c.mtInvertScroll = v));
 		hud.add(new ToggleRow("Scroll: direction follows where the other inventory is", () -> c.mtPositionAware, v -> c.mtPositionAware = v));
 		hud.add(new ToggleRow("Scroll: amount follows wheel speed (off = one item)", () -> c.mtScrollProportional, v -> c.mtScrollProportional = v));
-		hud.add(new Section("CREATIVE FLIGHT"));
-		hud.add(new ToggleRow("Ctrl + scroll wheel changes flight speed", () -> c.flightScroll, v -> c.flightScroll = v));
-		hud.add(new SliderRow("Flight speed", "Flight speed creative fly multiplier", 0.25f, 50f,
-				() -> c.flightMult, v -> c.flightMult = v));
-		hud.add(new Section("GAMEMODE (needs cheats / operator)"));
-		hud.add(new KeyRow("Creative / survival hotkey", "hotkey key bind gamemode creative survival", ClearCombatClient::gamemodeMapping));
-		hud.add(new ActionRow("Switch creative / survival", () -> ClearCombatClient.toggleGamemode(Minecraft.getInstance())));
 		pages.add(pvp);
 		pages.add(hud);
 

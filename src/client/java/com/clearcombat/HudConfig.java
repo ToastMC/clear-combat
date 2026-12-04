@@ -119,8 +119,6 @@ public final class HudConfig {
 	public int uiPanelColor = 0x121820;
 	public int uiRowColor = 0x1A212A;
 	public int uiTextColor = 0xE6EDF3;
-	public boolean flightScroll = true;
-	public float flightMult = 1.0f;
 	/** Ignore the mouse wheel in game (no hotbar scrolling). */
 	public boolean noScroll = false;
 	/** Dark vanilla menus (recoloured while textures load; applied on resource reload). */
@@ -214,8 +212,6 @@ public final class HudConfig {
 		uiPanelColor = 0x121820;
 		uiRowColor = 0x1A212A;
 		uiTextColor = 0xE6EDF3;
-		flightScroll = true;
-		flightMult = 1.0f;
 		noScroll = false;
 		darkMode = false;
 		mtRmb = mtLmbItem = mtLmbNoItem = mtWheel = true;
@@ -398,8 +394,6 @@ public final class HudConfig {
 		uiPanelColor = readColor(p, "uiPanelColor", uiPanelColor);
 		uiRowColor = readColor(p, "uiRowColor", uiRowColor);
 		uiTextColor = readColor(p, "uiTextColor", uiTextColor);
-		flightScroll = readB(p, "flightScroll", flightScroll);
-		flightMult = readF(p, "flightMult", flightMult, 0.25f, 50f);
 		noScroll = readB(p, "noScroll", noScroll);
 		darkMode = readB(p, "darkMode", darkMode);
 		mtRmb = readB(p, "mtRmb", mtRmb);
@@ -507,8 +501,6 @@ public final class HudConfig {
 		p.setProperty("uiPanelColor", String.format("%06X", uiPanelColor));
 		p.setProperty("uiRowColor", String.format("%06X", uiRowColor));
 		p.setProperty("uiTextColor", String.format("%06X", uiTextColor));
-		p.setProperty("flightScroll", "" + flightScroll);
-		p.setProperty("flightMult", "" + flightMult);
 		p.setProperty("noScroll", "" + noScroll);
 		p.setProperty("darkMode", "" + darkMode);
 		p.setProperty("mtRmb", "" + mtRmb);

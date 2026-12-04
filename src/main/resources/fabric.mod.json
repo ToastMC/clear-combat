@@ -3,7 +3,7 @@
 	"id": "clearcombat",
 	"version": "${version}",
 	"name": "Clear Combat",
-	"description": "A client-side PvP HUD for Minecraft 26.3: CPS, reach and combo, ping, armor and item counters, potion timers, saturation overlay, zoom, freelook, shulker preview, inventory helpers and a custom settings screen (press backslash).",
+	"description": "A client-side PvP HUD for Minecraft 26.3: customizable info panel, item counters, potion timers, saturation overlay, zoom, free look, shulker box preview, inventory helpers and a full settings screen (press backslash).",
 	"authors": [
 		"Clear Combat"
 	],
